@@ -241,6 +241,7 @@
           use hm_read_mat134_mod
           use hm_read_mat163_mod
           use hm_read_mat169_arup_mod
+          use hm_read_mat_new_mod
           use names_and_titles_mod ,only : nchartitle, ncharline
           use reader_old_mod     ,only : key0
           use multimat_param_mod ,only : m51_ssp0max,m51_lc0max,m51_tcp_ref,m51_lset_iflg6,m20_discrete_fill
@@ -1281,6 +1282,12 @@
               &maxtabl  ,itable   ,parmat   ,unitab     ,&
               &pm(1,i)  ,lsubmodel,mat_id   ,titr     ,matparam   ,&
               &nvartmp ,imatvis)
+!-------
+             case ('LAW_NEW')
+              ilaw = 999
+              call hm_read_mat_new(matparam, mtag, parmat, &
+                                   nuvar, unitab, mat_id, titr, lsubmodel, &
+                                   npropm, pm(1,i), npropmi, ipm(1,i) )
 !-------
              case ('GAS')
               ilaw = 999

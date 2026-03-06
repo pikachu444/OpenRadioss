@@ -733,7 +733,13 @@ C One must have polyhedra maincell volume for interface type 22
         ENDIF
       ENDIF
 C
-      IF(JALE+JEUL > 0 .AND. IPARG1(64)==1)THEN
+      IF(ISMSTR == 99) THEN
+C       New Formulation Strain Rate
+        CALL SDEFO_NEW_FORM( NEL, X, V, IXS,
+     1                       DXX, DYY, DZZ, D4, D5, D6,
+     2                       VOLN, DT1 )
+
+      ELSEIF(JALE+JEUL > 0 .AND. IPARG1(64)==1)THEN
 C Compute strain rates Dij (silent boundary element)
         CALL S11DEFO3(
      1   PM,         V,          VEUL,       X,
@@ -1435,7 +1441,15 @@ C Energy, momentum, mass balance by part in case of print-out
       ENDIF
 C
 C Compute nodal internal forces
-      IF (ISROT == 0)THEN
+      IF (ISMSTR == 99) THEN
+C       New Formulation Forces
+        CALL SFINT_NEW_FORM( NEL, X, IXS, GBUF%SIG, VOLN,
+     1                       F11, F21, F31, F12, F22, F32,
+     2                       F13, F23, F33, F14, F24, F34,
+     3                       F15, F25, F35, F16, F26, F36,
+     4                       F17, F27, F37, F18, F28, F38 )
+
+      ELSEIF (ISROT == 0)THEN
         CALL SFINT3(
      1   GBUF%SIG,PX1,     PX2,     PX3,
      2   PX4,     PY1,     PY2,     PY3,

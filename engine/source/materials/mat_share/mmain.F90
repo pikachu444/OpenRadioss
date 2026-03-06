@@ -1837,6 +1837,12 @@
             &tmu,      einc,     mtn,      vol_avg,&
             &nel,      jtur,     jlag,     jpor)
 !
+          else if (mtn == 999) then
+!           New User Law
+            call sigeps_new( nel, dt1, pm(1,imat), &
+                             dxx, dyy, dzz, d4, d5, d6, &
+                             lbuf%sig, lbuf%epsd, lbuf%eint )
+
           else if (mtn > 28 .and. mtn < 32 .or. mtn == 99 .or. mtn == 200) then
 !---    user material law libraries here
 !
